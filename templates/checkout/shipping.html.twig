@@ -1,0 +1,31 @@
+{% extends 'checkout/layout.html.twig' %}
+
+{% block content %}
+{{ include('checkout/_steps.html.twig', {step: 2}) }}
+<dl class="review">
+  <div><dt>Contacto</dt><dd>{{ contact }}</dd><dd class="review-action"><a href="{{ path('checkout') }}">Cambiar<span class="sr-only"> contacto</span></a></dd></div>
+  <div><dt>Enviar a</dt><dd>{{ address }}</dd><dd class="review-action"><a href="{{ path('checkout') }}">Cambiar<span class="sr-only"> dirección</span></a></dd></div>
+</dl>
+<form class="checkout-form" method="post" action="{{ path('checkout_shipping') }}">
+  <input type="hidden" name="_token" value="{{ csrf_token('submit') }}">
+  {{ include('_notice.html.twig') }}
+  <section class="checkout-section">
+    <h2>Método de envío</h2>
+    {% for group in groups %}
+    <fieldset>
+      <legend{% if groups|length == 1 %} class="sr-only"{% endif %}>{{ group.legend }}</legend>
+      <div class="choices">
+        {% for rate in group.rates %}
+        <label class="choice">
+          <input type="radio" name="{{ group.field }}" value="{{ rate.key }}"{{ rate.checked ? ' checked' }} required>
+          <span class="choice-main"><span>{{ rate.name }}</span>{% if rate.detail %}<span class="muted">{{ rate.detail }}</span>{% endif %}</span>
+          <span class="choice-price">{% if rate.original %}<s>{{ rate.original }}</s>{% endif %}{{ rate.price }}</span>
+        </label>
+        {% endfor %}
+      </div>
+    </fieldset>
+    {% endfor %}
+  </section>
+  <button class="button button-lg button-block" type="submit">Continuar con el pago</button>
+</form>
+{% endblock %}

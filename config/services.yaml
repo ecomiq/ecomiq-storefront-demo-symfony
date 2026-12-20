@@ -1,0 +1,15 @@
+services:
+    _defaults:
+        autowire: true
+        autoconfigure: true
+
+    App\:
+        resource: '../src/'
+
+when@test:
+    services:
+        App\Tests\FakeApi:
+            public: true
+
+        logger:
+            class: Psr\Log\NullLogger

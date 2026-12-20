@@ -1,0 +1,54 @@
+{% extends 'layout.html.twig' %}
+
+{% block content %}
+<section class="catalog-head">
+  <div class="shell">
+    <h1 class="page-title">{{ heading }}</h1>
+    {% if query == '' %}<div class="catalog-intro muted"><p>Explora todo nuestro catálogo.</p></div>{% endif %}
+    <form class="search" action="{{ path('catalog') }}" method="get" role="search">
+      {{ icon('search', 'icon-sm') }}
+      <label class="sr-only" for="buscar">Buscar productos</label>
+      <input id="buscar" type="search" name="q" value="{{ query }}" placeholder="Buscar en la tienda" autocomplete="off">
+    </form>
+  </div>
+</section>
+<section class="shell catalog" aria-label="Productos">
+  <div class="catalog-bar muted">
+    <p><strong>{{ count }}</strong> {{ count == 1 ? 'producto' : 'productos' }}</p>
+  </div>
+  {% if products is empty %}
+  <p class="empty">No encontramos productos{{ query == '' ? '' : ' para «' ~ query ~ '»' }}. Prueba con otra búsqueda.</p>
+  {% else %}
+  <ul class="product-grid">
+    {% for product in products %}
+    <li>
+      <article class="card{{ product.soldOut ? ' card-sold-out' }}">
+        <div class="card-media">
+          {% if product.image %}<img src="{{ product.image }}" alt="{{ product.name }}" {% if product.eager %}fetchpriority="high"{% else %}loading="lazy"{% endif %}>{% endif %}
+          {% if product.soldOut %}<span class="badge">Agotado</span>{% endif %}
+        </div>
+        <div class="card-body">
+          {% if product.brand %}<p class="card-brand muted">{{ product.brand }}</p>{% endif %}
+          <h2 class="card-name"><a href="{{ product.url }}">{{ product.name }}</a></h2>
+          {% if product.compareAt %}
+          <p class="price price-sale"><span class="sr-only">Precio de oferta</span><span class="sale">{{ product.price }}</span><span class="sr-only">Precio normal</span><s>{{ product.compareAt }}</s></p>
+          {% else %}
+          <p class="price">{{ product.price }}</p>
+          {% endif %}
+        </div>
+      </article>
+    </li>
+    {% endfor %}
+  </ul>
+  {% endif %}
+  {% if pages is not empty %}
+  <nav class="pagination" aria-label="Páginas">
+    {% if previousUrl %}<a class="page-arrow" href="{{ previousUrl }}" aria-label="Página anterior">{{ icon('chevron-left', 'icon-sm') }}</a>{% endif %}
+    {% for link in pages %}
+    {% if link.url %}<a href="{{ link.url }}"{% if link.current %} aria-current="page"{% endif %}>{{ link.label }}</a>{% else %}<span aria-hidden="true">{{ link.label }}</span>{% endif %}
+    {% endfor %}
+    {% if nextUrl %}<a class="page-arrow" href="{{ nextUrl }}" aria-label="Página siguiente">{{ icon('chevron-right', 'icon-sm') }}</a>{% endif %}
+  </nav>
+  {% endif %}
+</section>
+{% endblock %}

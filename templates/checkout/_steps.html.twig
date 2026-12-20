@@ -1,0 +1,6 @@
+<nav class="steps" aria-label="Pasos de la compra">
+  {% for label, route in {'Carrito': 'cart', 'Datos': 'checkout', 'Envío': 'checkout_shipping', 'Pago': 'checkout_payment'} %}
+  {% if loop.index0 < step %}<a href="{{ path(route) }}">{{ label }}</a>{% elseif loop.index0 == step %}<span aria-current="step">{{ label }}</span>{% else %}<span>{{ label }}</span>{% endif %}
+  {% if not loop.last %}{{ icon('chevron-right', 'icon-xs') }}{% endif %}
+  {% endfor %}
+</nav>

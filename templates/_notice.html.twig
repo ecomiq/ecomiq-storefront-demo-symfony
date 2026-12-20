@@ -1,0 +1,3 @@
+{% for message in (notice ?? null) is not null ? [notice] : app.flashes('notice') %}
+<p class="notice" role="alert">{{ message }}</p>
+{% endfor %}

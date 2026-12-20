@@ -1,0 +1,34 @@
+{% extends 'checkout/layout.html.twig' %}
+
+{% block content %}
+{{ include('checkout/_steps.html.twig', {step: 3}) }}
+<dl class="review">
+  <div><dt>Contacto</dt><dd>{{ contact }}</dd><dd class="review-action"><a href="{{ path('checkout') }}">Cambiar<span class="sr-only"> contacto</span></a></dd></div>
+  <div><dt>Enviar a</dt><dd>{{ address }}</dd><dd class="review-action"><a href="{{ path('checkout') }}">Cambiar<span class="sr-only"> dirección</span></a></dd></div>
+  {% if shipping %}<div><dt>Envío</dt><dd>{{ shipping }}</dd><dd class="review-action"><a href="{{ path('checkout_shipping') }}">Cambiar<span class="sr-only"> envío</span></a></dd></div>{% endif %}
+</dl>
+<form class="checkout-form" method="post" action="{{ path('checkout_payment') }}">
+  <input type="hidden" name="_token" value="{{ csrf_token('submit') }}">
+  {{ include('_notice.html.twig') }}
+  <section class="checkout-section">
+    <h2>Pago</h2>
+    <p class="muted">Todas las transacciones son seguras y están cifradas.</p>
+    {% if methods is empty %}
+    <p class="notice">Esta tienda no tiene métodos de pago disponibles para este pedido.</p>
+    {% else %}
+    <fieldset>
+      <legend class="sr-only">Método de pago</legend>
+      <div class="choices">
+        {% for method in methods %}
+        <label class="choice">
+          <input type="radio" name="paymentMethodCode" value="{{ method.code }}"{{ loop.first ? ' checked' }} required>
+          <span class="choice-main"><span>{{ method.name }}</span>{% if method.description %}<span class="muted">{{ method.description }}</span>{% endif %}</span>
+        </label>
+        {% endfor %}
+      </div>
+    </fieldset>
+    {% endif %}
+  </section>
+  {% if methods is not empty %}<button class="button button-lg button-block" type="submit">Confirmar pedido · {{ summary.total }}</button>{% endif %}
+</form>
+{% endblock %}

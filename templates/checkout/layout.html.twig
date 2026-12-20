@@ -1,0 +1,36 @@
+{% extends 'base.html.twig' %}
+
+{% block meta %}
+  <meta name="robots" content="noindex">
+{% endblock %}
+
+{% block body %}
+<body class="checkout-body">
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+  <header class="checkout-header">
+    <div class="checkout-header-bar">
+      <a class="brand" href="{{ path('catalog') }}">{{ layout.storeName }}</a>
+      <div class="checkout-header-actions">
+        <span class="secure">{{ icon('lock', 'icon-sm') }}Compra segura</span>
+        <a class="icon-button" href="{{ path('cart') }}" aria-label="Volver al carrito">{{ icon('bag') }}</a>
+      </div>
+    </div>
+  </header>
+  <details class="summary-toggle">
+    <summary>
+      <span class="summary-toggle-label"><span class="when-closed">Mostrar resumen del pedido</span><span class="when-open">Ocultar resumen del pedido</span>{{ icon('chevron-down', 'icon-sm') }}</span>
+      <span class="summary-toggle-total">{{ summary.total }}</span>
+    </summary>
+    {{ include('checkout/_summary.html.twig') }}
+  </details>
+  <div class="checkout-grid">
+    <main class="checkout-main" id="contenido">
+{% block content %}{% endblock %}
+    </main>
+    <aside class="checkout-aside" aria-label="Resumen del pedido">
+      {{ include('checkout/_summary.html.twig') }}
+    </aside>
+  </div>
+  <script src="/js/store.js" defer></script>
+</body>
+{% endblock %}

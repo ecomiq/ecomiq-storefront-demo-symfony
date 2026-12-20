@@ -1,0 +1,29 @@
+{% extends 'base.html.twig' %}
+
+{% block body %}
+<body>
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+  <header class="header">
+    <div class="shell header-bar">
+      <a class="brand" href="{{ path('catalog') }}">{{ layout.storeName }}</a>
+      <nav class="header-actions" aria-label="Tienda">
+        <a class="icon-button" href="{{ path('catalog') }}#buscar" aria-label="Buscar">{{ icon('search') }}</a>
+        <a class="icon-button" href="{{ path('cart') }}" aria-label="Carrito, {{ layout.cartCount == 1 ? '1 producto' : layout.cartCount ~ ' productos' }}">{{ icon('bag') }}{% if layout.cartCount > 0 %}<span class="cart-count" aria-hidden="true">{{ layout.cartCount }}</span>{% endif %}</a>
+      </nav>
+    </div>
+  </header>
+  <main id="contenido">
+{% block content %}{% endblock %}
+  </main>
+  <footer class="footer">
+    <div class="shell footer-main">
+      <a class="brand" href="{{ path('catalog') }}">{{ layout.storeName }}</a>
+      <p class="muted">Tienda de ejemplo hecha con la <a class="link" href="https://docs.ecomiq.pe/es/docs/storefront">Storefront API de Ecomiq</a>.</p>
+    </div>
+    <div class="footer-bottom">
+      <div class="shell muted">© {{ layout.year }} {{ layout.storeName }}</div>
+    </div>
+  </footer>
+  <script src="/js/store.js" defer></script>
+</body>
+{% endblock %}

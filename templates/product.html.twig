@@ -1,0 +1,65 @@
+{% extends 'layout.html.twig' %}
+
+{% block content %}
+<nav class="shell crumbs" aria-label="Ruta">
+  <ol>
+    <li><a href="{{ path('catalog') }}">Inicio</a></li>
+    <li aria-hidden="true">{{ icon('chevron-right', 'icon-xs') }}</li>
+    <li aria-current="page">{{ name }}</li>
+  </ol>
+</nav>
+<section class="shell product">
+  <div class="gallery">
+    {% for image in images %}
+    <figure class="gallery-item"><img src="{{ image }}" alt="{{ name }}" {% if loop.first %}fetchpriority="high"{% else %}loading="lazy"{% endif %}></figure>
+    {% else %}
+    <figure class="gallery-item"></figure>
+    {% endfor %}
+  </div>
+  <div class="product-info">
+    <div class="product-head">
+      {% if brand %}<p class="eyebrow">{{ brand }}</p>{% endif %}
+      <h1>{{ name }}</h1>
+      {% if compareAt %}
+      <p class="price price-lg price-sale"><span class="sr-only">Precio de oferta</span><span class="sale">{{ price }}</span><span class="sr-only">Precio normal</span><s>{{ compareAt }}</s></p>
+      {% else %}
+      <p class="price price-lg">{{ price }}</p>
+      {% endif %}
+    </div>
+    {{ include('_notice.html.twig') }}
+    {% if canBuy %}
+    <form class="buy" method="post" action="{{ path('cart_add') }}">
+      <input type="hidden" name="_token" value="{{ csrf_token('submit') }}">
+      <input type="hidden" name="slug" value="{{ slug }}">
+      {% if variants|length > 1 %}
+      <div class="float">
+        <select id="variantId" name="variantId" required>
+          {% for variant in variants %}<option value="{{ variant.id }}"{{ variant.selected ? ' selected' }}{{ variant.available ? '' : ' disabled' }}>{{ variant.label }}{{ variant.available ? '' : ' · Agotado' }}</option>{% endfor %}
+        </select>
+        <label for="variantId">Opción</label>
+      </div>
+      {% else %}
+      {% for variant in variants %}<input type="hidden" name="variantId" value="{{ variant.id }}">{% endfor %}
+      {% endif %}
+      <div class="buy-row">
+        <div class="stepper" data-stepper>
+          <button type="button" data-step="-1" aria-label="Quitar uno" hidden>{{ icon('minus', 'icon-sm') }}</button>
+          <input type="number" name="quantity" value="1" min="1" max="99" inputmode="numeric" aria-label="Cantidad">
+          <button type="button" data-step="1" aria-label="Agregar uno" hidden>{{ icon('plus', 'icon-sm') }}</button>
+        </div>
+        <button class="button button-lg button-grow" type="submit">Agregar al carrito</button>
+      </div>
+      <button class="button button-lg button-outline button-block" type="submit" name="buy" value="1">Comprar ahora</button>
+    </form>
+    {% else %}
+    <button class="button button-lg button-block" type="button" disabled>Agotado</button>
+    {% endif %}
+    {% if description != '' %}
+    <details class="disclosure" open>
+      <summary>Descripción {{ icon('chevron-down', 'icon-sm') }}</summary>
+      <div class="disclosure-body rich">{{ description|raw }}</div>
+    </details>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}
