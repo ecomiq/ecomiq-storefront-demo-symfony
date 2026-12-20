@@ -62,3 +62,7 @@ Las pruebas simulan la API con `MockHttpClient` (`tests/FakeApi.php`): no llaman
 
 - Fuente [Instrument Sans](https://github.com/Instrument/instrument-sans), con licencia SIL Open Font License 1.1 (`licenses/instrument-sans.txt`).
 - Íconos de [Iconoir](https://iconoir.com), con licencia MIT (`licenses/iconoir.txt`).
+
+## Licencia
+
+Código con licencia [MIT](LICENSE).
